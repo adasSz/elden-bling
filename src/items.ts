@@ -1,6 +1,6 @@
-import type { Item, Loadout } from './types'
+import type { Item} from './types'
 
-const itemArray: Item[] = [
+export const itemArray: Item[] = [
     {
         itemID: 'example1_id',
         displayName: 'Example Name 1',
@@ -30,6 +30,3 @@ const itemArray: Item[] = [
         colour: 'green',
     }
 ]
-
-const customLoadout: Loadout = {head: itemArray.find(item => item.itemID === 'example1_id') ?? null, chest: null, arms: null, legs: null, weaponRight: null, weaponLeft: null}
-console.log(customLoadout)
