@@ -3,6 +3,7 @@ import { OrbitControls } from '@react-three/drei'
 import { useState } from 'react'
 import type { Loadout } from './types'
 import { SlotPicker } from './slotPicker'
+import { SlotMesh } from './SlotMesh'
 import './App.css'
 
 function App() {
@@ -25,10 +26,12 @@ function App() {
       <Canvas>
         <directionalLight position={[5, 5, 5]} intensity={1} />
         <OrbitControls />
-        <mesh>
-          <sphereGeometry />
-          <meshStandardMaterial color={loadout.head?.colour ?? "red"} />
-        </mesh>
+        <SlotMesh position={[-5, 0, 0]} colour={loadout.head?.colour ?? "gray"} />
+        <SlotMesh position={[-3, 0, 0]} colour={loadout.chest?.colour ?? "gray"} />
+        <SlotMesh position={[-1, 0, 0]} colour={loadout.arms?.colour ?? "gray"} />
+        <SlotMesh position={[1, 0, 0]} colour={loadout.legs?.colour ?? "gray"} />
+        <SlotMesh position={[3, 0, 0]} colour={loadout.weaponRight?.colour ?? "gray"} />
+        <SlotMesh position={[5, 0, 0]} colour={loadout.weaponLeft?.colour ?? "gray"} />
       </Canvas>
       </div>
     </div>

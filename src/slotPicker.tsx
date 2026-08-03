@@ -1,7 +1,12 @@
 import type { Slot, Item } from './types.ts'
 import { itemArray } from './items.ts'
 
-export function SlotPicker({ slot, onSelect }: { slot: Slot; onSelect: (item: Item) => void }) {
+interface SlotPickerProps {
+    slot: Slot;
+    onSelect: (item: Item) => void;
+}
+
+export function SlotPicker({ slot, onSelect }: SlotPickerProps) {
   const items = itemArray.filter(item => item.slotType === slot)
   return (
     <div>
